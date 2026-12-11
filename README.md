@@ -19,11 +19,11 @@
 
 | Thông tin | Nhóm điền |
 | --- | --- |
-| Tên nhóm | [điền] |
-| Dự án và việc AI hỗ trợ | [điền một câu] |
-| Người dùng trực tiếp và người có quyền quyết định | [điền] |
-| Giai đoạn hiện tại | [ý tưởng, thử nghiệm, đang dùng hoặc giai đoạn phù hợp] |
-| Vấn đề cần xử lý tiếp | [điền một quyết định, trở ngại hoặc khoảng trống đã quan sát] |
+| Tên nhóm | AntiMixue |
+| Dự án và việc AI hỗ trợ | **P-113 ScreeningAI (BO-01)**: AI Agent bóc tách tiêu chí JD, sàng lọc CV ẩn danh có giải thích (XAI) theo quy trình duyệt con người (HITL Maker–Checker) và sinh kế hoạch phỏng vấn Vòng 2 cá nhân hóa. |
+| Người dùng trực tiếp và người có quyền quyết định | **Người dùng trực tiếp:** Recruiter (Maker) và HR Manager (Checker). **Người có quyền quyết định:** HR Manager (chốt shortlist/mở PII), Trưởng bộ phận Nhân sự / HR Director (duyệt triển khai chính thức), Phụ trách Bảo mật/DPO (duyệt tuân thủ dữ liệu ứng viên). |
+| Giai đoạn hiện tại | Đang thử nghiệm (MVP đã hoàn thành các luồng chính & bộ eval Vòng 1–2, chuẩn bị chạy pilot với người dùng thật). |
+| Vấn đề cần xử lý tiếp | Chốt phạm vi chạy pilot có kiểm soát với HR, khắc phục lỗi sinh kế hoạch khi CV có cảnh báo bất thường (TC12), xử lý tỉ lệ CV scan thiếu lớp text (`CV_NO_TEXT_LAYER`: 49/150 file ở môi trường dev) và hoàn tất deploy/worker Vòng 2. |
 | Thành viên và đóng góp | [Thông tin nhóm](TEAM.md) |
 
 Ghi số liệu đã đo kèm nguồn hoặc bối cảnh đo. Với điều chưa biết, ghi giả định và cách xác minh. Mở [hướng dẫn thực hành](docs/huong-dan-thuc-hanh.md) để làm từng bước và dùng [bài mẫu xuyên suốt](docs/vi-du-xuyen-suot.md) khi cần xem một đầu ra đã điền.

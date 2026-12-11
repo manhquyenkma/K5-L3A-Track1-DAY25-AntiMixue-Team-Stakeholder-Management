@@ -1,23 +1,27 @@
-# Bài 1 · Sơ đồ stakeholder và chiến lược
+# Bài 1 · Sơ đồ stakeholder và chiến lược — Dự án P-113 ScreeningAI
 
-> Nộp 1 ảnh hoặc 1 trang. Cá nhân liệt kê ít nhất 6 stakeholder, sau đó nhóm thống nhất.
+> **Bối cảnh:** Sản phẩm thử nghiệm (MVP) hỗ trợ bóc tách JD, sàng lọc CV ẩn danh có giải thích (XAI), duyệt Maker–Checker (HITL) và sinh kế hoạch phỏng vấn Vòng 2 + tính đãi ngộ. Các vai trò doanh nghiệp dưới đây được ánh xạ từ thiết kế Target User & kiến trúc của `P-113` *(một số thái độ thực tế ở đơn vị pilot ghi `[Giả định]` để xác minh trước tuần thử nghiệm).*
 
 ## Ma trận ảnh hưởng – quan tâm
 
 | | Quan tâm thấp | Quan tâm cao |
 | --- | --- | --- |
-| **Ảnh hưởng cao** | Giữ hài lòng: [điền] | Quản lý chặt: [điền] |
-| **Ảnh hưởng thấp** | Theo dõi: [điền] | Thông tin đầy đủ: [điền] |
+| **Ảnh hưởng cao** | **Giữ hài lòng:**<br>• Trưởng bộ phận Nhân sự / HR Director *(Ủng hộ · được: chuẩn hóa & giảm chi phí tuyển dụng / mất: chịu trách nhiệm nếu pilot lỗi)*<br>• Phụ trách Bảo mật & Tuân thủ / DPO *(Thận trọng · được: có PII Vault AES-GCM & audit log / mất: chịu rủi ro nếu dữ liệu ứng viên rò rỉ)*<br>• IT / DevOps nội bộ *(Thận trọng · được: stack chuẩn Docker, Postgres / mất: thêm việc vận hành worker & cấp key)* | **Quản lý chặt:**<br>• HR Manager — Checker *(Thận trọng · được: kiểm soát Final Gate & ngân sách lương / mất: lo sót ứng viên giỏi hoặc lộ PII)*<br>• Recruiter Lead / Recruiter — Maker *(Ủng hộ · được: giảm mạnh thời gian lọc CV & soạn câu hỏi Vòng 2 / mất: mất công rà lỗi CV scan/JD)* |
+| **Ảnh hưởng thấp** | **Theo dõi:**<br>• Ứng viên tuyển dụng *(Trung lập · được: được chấm ẩn danh công bằng theo tiêu chí / mất: lo bị loại nhầm nếu CV scan thiếu text)* | **Thông tin đầy đủ:**<br>• Hiring Manager / Trưởng nhóm chuyên môn *(Trung lập · được: nhận shortlist có trích dẫn rõ & câu hỏi Vòng 2 sát JD / mất: tốn thời gian bổ sung lại JD nếu AI bóc thiếu domain đặc thù)* |
+
+**Cơ sở phân trục:** *Ảnh hưởng cao* gồm các vai trò có quyền duyệt/dừng pilot (HR Director, HR Manager), quyền chặn kết nối/dữ liệu (Security/DPO, IT/DevOps) hoặc tác động trực tiếp đến tỉ lệ dùng thật hằng ngày (Recruiter Lead). *Quan tâm cao* gồm các vai trò trực tiếp thao tác/chịu KPI tuyển dụng hằng ngày (Recruiter, HR Manager, Hiring Manager).
 
 ## Đánh giá và chiến lược
 
-Ghi ít nhất 6 người; xác định Top 2 Champion và Top 2 người thận trọng hoặc Blocker khi có, và hành động cụ thể cho những người quan trọng. Ghi rõ nhãn Champion hoặc thận trọng / Blocker; người không nằm trong bảng có thể ghi ngắn thái độ và được/mất cạnh tên trong ma trận.
+- **Top 2 Champion (Ảnh hưởng cao · Ủng hộ):** (1) **Trưởng bộ phận Nhân sự / HR Director** *(ủng hộ mục tiêu chuẩn hóa & tiết kiệm thời gian lọc CV)*; (2) **Recruiter Lead / Recruiter (Maker)** *(hưởng lợi trực tiếp hằng ngày nếu hệ thống giảm tải đọc CV và soạn câu hỏi phỏng vấn)*.
+- **Top 2 người thận trọng / Blocker (Ảnh hưởng cao · Thận trọng):** (1) **HR Manager (Checker)** *(thận trọng với chất lượng chấm AI và quyền mở PII)*; (2) **Phụ trách Bảo mật / DPO** *(thận trọng với luồng gửi văn bản CV qua OpenAI API và cơ chế khóa PII)*. *Chưa ghi nhận Blocker phản đối hoàn toàn ở giai đoạn trước pilot (`[Giả định]` cần xác minh khi chốt đơn vị thử nghiệm).*
 
 | Người / vai trò | Nhóm · thái độ | Được / mất | Mối lo | Hành động tiếp theo | Khi nào |
 | --- | --- | --- | --- | --- | --- |
-| [điền] | [điền] | [điền] | [điền] | [điền] | [điền] |
-| [điền] | [điền] | [điền] | [điền] | [điền] | [điền] |
-| [điền] | [điền] | [điền] | [điền] | [điền] | [điền] |
-| [điền] | [điền] | [điền] | [điền] | [điền] | [điền] |
-| [điền] | [điền] | [điền] | [điền] | [điền] | [điền] |
-| [điền] | [điền] | [điền] | [điền] | [điền] | [điền] |
+| **HR Director** | Giữ hài lòng · Ủng hộ (**Champion 1**) | **Được:** minh bạch quy trình tuyển, giảm thời gian vòng CV.<br>**Mất:** rủi ro uy tín nếu pilot gặp sự cố. | Tỉ lệ hữu ích thực tế và điều kiện dừng an toàn nếu AI sai lệch. | Trình báo cáo kết quả eval Vòng 1–2 và đề xuất phạm vi pilot 2–3 JD kèm điều kiện dừng rõ ràng. | Trước khi bắt đầu tuần pilot 1 |
+| **Recruiter (Maker)** | Quản lý chặt · Ủng hộ (**Champion 2**) | **Được:** bớt đọc CV thủ công, tự động có dàn ý phỏng vấn & tính Gross/Net.<br>**Mất:** phải rà lại JD domain đặc thù và xử lý thủ công CV scan (`CV_NO_TEXT_LAYER`). | Mất thời gian sửa lại nếu AI bóc sót yêu cầu JD hoặc lỗi đọc file PDF ảnh. | Hướng dẫn quy trình rà tiêu chí JD trước khi mở đợt và triển khai phiếu phản hồi theo `huong-dan-dung-thu-va-xin-feedback.docx`. | Tuần 1 của pilot & tổng hợp cuối mỗi tuần |
+| **HR Manager (Checker)** | Quản lý chặt · Thận trọng (**Thận trọng 1**) | **Được:** kiểm soát Final Gate và bảng tính ngân sách lương chuẩn `Decimal`.<br>**Mất:** chịu trách nhiệm cuối nếu lọt CV lỗi/prompt injection hoặc lộ PII. | AI bỏ sót ứng viên tốt, bị CV đánh lừa (injection) hoặc lộ PII trước khi chốt Shortlist. | Demo chế độ `Ẩn danh` khóa cứng trước Final Gate, chứng minh 100% kháng injection ở eval Vòng 1 và mời chốt bộ tiêu chí pilot. | Trước khi bắt đầu pilot & rà định kỳ hằng tuần |
+| **Security / DPO** | Giữ hài lòng · Thận trọng (**Thận trọng 2**) | **Được:** PII mã hóa AES-256-GCM, có audit log `PII_UNMASK`.<br>**Mất:** chịu trách nhiệm tuân thủ nếu regex tách PII bỏ sót thông tin định danh trên CV lạ. | Lộ họ tên/SĐT/email ứng viên sang nhà cung cấp LLM bên ngoài (`gpt-4o-mini` / `gpt-4o`). | Gửi sơ đồ luồng tách PII + kết quả `pii_leak_rate = 0.0%` và danh sách kiểm thử regex che thông tin cá nhân để thẩm định. | Trước khi cấp quyền chạy với dữ liệu CV thật |
+| **IT / DevOps nội bộ** | Giữ hài lòng · Thận trọng | **Được:** dùng stack chuẩn Python/React/Postgres.<br>**Mất:** phải cấu hình thêm `interview_worker`, R2/MinIO và giám sát key LLM. | `docker-compose.yml` chưa có service worker Vòng 2 và biến `INTERVIEW_LLM_*` dễ cấu hình lệch gây fail job. | Bổ sung service worker vào Docker Compose, viết checklist kiểm tra `.env` và bàn giao hướng dẫn deploy. | Trước tuần pilot 1 |
+| **Hiring Manager** | Thông tin đầy đủ · Trung lập | **Được:** nhận hồ sơ có XAI trích dẫn nguyên văn và câu hỏi Vòng 2 bám điểm thiếu.<br>**Mất:** phải rà lại tiêu chí JD chuyên môn nếu bị thiếu. | AI hiểu sai kỹ năng chuyên sâu của vị trí cần tuyển. | Gửi bản xem thử tiêu chí JD sau khi AI bóc (`POST /campaigns/jd/preview`) để xác nhận trước khi chấm CV hàng loạt. | Trước mỗi đợt tuyển mới |
+| **Ứng viên** | Theo dõi · Trung lập | **Được:** được đánh giá ẩn danh, giảm thiên kiến cá nhân.<br>**Mất:** nguy cơ bị đánh rớt ở Stage 1 nếu nộp PDF dạng ảnh scan. | CV hợp lệ bị lỗi `CV_NO_TEXT_LAYER` không đọc được nội dung. | Ghi rõ hướng dẫn nộp PDF có text layer (không nộp ảnh scan) và hiển thị cảnh báo để Recruiter kiểm tra lại các file lỗi. | Khi mở tin tuyển dụng & trong suốt pilot |
